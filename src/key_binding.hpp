@@ -3,24 +3,19 @@
 
 #include <map>
 
-enum class PlayerAction;
+#include "player_action.hpp"
 
-// Classe pour gérer le mapping des touches (configurable)
-class KeyBinding
-{
+// Configurable mapping between keys and actions
+class KeyBinding {
 private:
   std::map<int, PlayerAction> keyMap;
 
 public:
   KeyBinding();
 
-  // Obtenir l'action associée à une touche
-  PlayerAction *getAction(int key);
-
-  // Rebinder une touche
-  void rebindKey(int key, enum PlayerAction action);
-
-  // Débinder une touche
+  // Action bound to a key, nullptr if there is none
+  const PlayerAction *getAction(int key) const;
+  void rebindKey(int key, PlayerAction action);
   void unbindKey(int key);
 };
 

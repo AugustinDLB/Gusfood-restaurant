@@ -1,20 +1,15 @@
-#include "src/gusfood_model.hpp"
-#include "src/view.hpp"
-#include "build/gusfood_config.h"
-#include "src/controller.hpp"
+#include "controller.hpp"
+#include "gusfood_model.hpp"
+#include "view.hpp"
 
-//------------------------------------------------------------------------------------
-// Program main entry point
-//------------------------------------------------------------------------------------
-int main(void)
-{
-    GusFoodModel m;
-    View v(m);
-    Controller c(v, m);
-    m.Attach(v);
-    v.setListener(&c);
-    v.configure();
-    v.run();
+int main() {
+  GusFoodModel model;
+  View view(model); // attaches itself to the model
+  Controller controller(model);
+  view.setListener(&controller);
+  view.configure();
+  model.publish_all(); // the view needs the initial state
+  view.run();
 
-    return 0;
+  return 0;
 }

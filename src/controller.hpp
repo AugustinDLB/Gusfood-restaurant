@@ -2,26 +2,24 @@
 #define CONTROLLER_HPP
 
 #include "key_binding.hpp"
+#include "player_action.hpp"
 #include "view_listener.hpp"
 
-class View;
-class ViewListener;
 class GusFoodModel;
-class KeyBinding;
-enum class PlayerAction;
 
-class Controller : public ViewListener
-{
+// Turns what happens in the view into actions on the model.
+class Controller : public ViewListener {
 private:
-  View &view;
   GusFoodModel &model;
   KeyBinding keyBinding;
 
 public:
-  Controller(View &view, GusFoodModel &model);
+  explicit Controller(GusFoodModel &model);
 
-  virtual void key_pressed(const int &key) override;
-  void rebindKey(const int key, const enum PlayerAction action);
+  void key_pressed(const int &key) override;
+  void key_held(const int &key) override;
+  void frame_elapsed(const float &dt) override;
+  void rebindKey(const int key, const PlayerAction action);
 };
 
 #endif
